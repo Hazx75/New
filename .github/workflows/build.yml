@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK dan EXE
 
 on:
   push:
@@ -21,7 +21,6 @@ jobs:
       - name: Ekstrak game
         run: |
           unzip -o EnyengGentong.zip -d game
-          if [ -f iseeyou.ogg ]; then cp iseeyou.ogg game/sfx/; fi
 
       - name: Unduh Godot resmi
         run: |
@@ -58,7 +57,18 @@ jobs:
           ./godot --headless --path game --export-debug Android "$PWD/EnyengGentong.apk"
           test -f EnyengGentong.apk
 
+      - name: Build EXE (Windows)
+        run: |
+          mkdir -p windows
+          ./godot --headless --path game --export-release Windows "$PWD/windows/EnyengGentong.exe"
+          test -f windows/EnyengGentong.exe
+
       - uses: actions/upload-artifact@v4
         with:
           name: EnyengGentong-APK
           path: EnyengGentong.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EnyengGentong-Windows
+          path: windows/
